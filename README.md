@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/b-pedzik/bunker/actions/workflows/ci.yml/badge.svg)](https://github.com/b-pedzik/bunker/actions/workflows/ci.yml)
 
+> **bunker** — as in _Bun_ + secure. A fortified entry point for your local services.
+
 Secure CLI reverse proxy built on [Bun](https://bun.sh). Replace hardcoded proxy scripts with a single YAML config.
 
 Expose local services to the network without writing Nginx configs or managing multiple proxy scripts. Define routes, auth, and IP filtering in one YAML file.
