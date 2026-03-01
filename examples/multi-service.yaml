@@ -1,0 +1,43 @@
+# Example: single proxy combining all services on one port
+
+server:
+  host: "0.0.0.0"
+  port: 18750
+
+security:
+  ip_whitelist:
+    - "tailscale"
+    - "127.0.0.1"
+
+logging:
+  level: "info"
+  format: "pretty"
+
+routes:
+  - name: "openclaw-hooks"
+    match:
+      path_prefix: "/hooks"
+    upstream:
+      url: "http://127.0.0.1:18789"
+    security:
+      bearer_token: "${OPENCLAW_HOOKS_TOKEN}"
+
+  - name: "strava-webhook"
+    match:
+      path_prefix: "/webhook/strava"
+    upstream:
+      url: "http://127.0.0.1:8765"
+    security:
+      ip_whitelist: ["any"]
+      bearer_token: null
+
+  - name: "apple-health"
+    match:
+      path_prefix: "/webhook/health"
+      methods: ["POST"]
+    upstream:
+      url: "http://127.0.0.1:8765"
+    security:
+      header_auth:
+        name: "X-Webhook-Secret"
+        value: "${HEALTH_WEBHOOK_SECRET}"

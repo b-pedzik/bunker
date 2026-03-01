@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+
+# env / secrets
+.env
+.env.*
+
+# config (may contain real tokens via env interpolation context)
+bunker.yaml
+
+# runtime
+*.pid
+
+# logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editors
+.idea/
+.vscode/
+*.swp
+*.swo

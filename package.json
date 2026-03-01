@@ -1,0 +1,31 @@
+{
+  "name": "bunker",
+  "version": "0.1.0",
+  "description": "Secure CLI reverse proxy built on Bun",
+  "type": "module",
+  "bin": {
+    "bunker": "src/index.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts start",
+    "dev": "bun run --watch src/index.ts start",
+    "test": "bun test",
+    "lint": "oxlint src/ test/",
+    "typecheck": "tsgo --noEmit"
+  },
+  "keywords": ["proxy", "reverse-proxy", "bun", "cli", "security"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@typescript/native-preview": "7.0.0-dev.20260228.1",
+    "oxlint": "1.50.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "commander": "14.0.3",
+    "yaml": "2.8.2",
+    "zod": "4.3.6"
+  }
+}
